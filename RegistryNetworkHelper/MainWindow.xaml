@@ -1,0 +1,42 @@
+﻿<Window x:Class="RegistryNetworkHelper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Network Profiles" Height="450" Width="1300"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button x:Name="RefreshButton" Width="100" Margin="0,0,8,0" Click="RefreshButton_Click">Обновить</Button>
+            <Button x:Name="RunAsAdminHintBtn" Width="220" Click="RunAsAdminHintBtn_Click">Проверить права администратора</Button>
+            <TextBlock x:Name="StatusText" Margin="12,4,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <DataGrid x:Name="ProfilesGrid"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  ItemsSource="{Binding Profiles}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="250" />
+                <DataGridTextColumn Header="Имя профиля" Binding="{Binding ProfileName}" Width="2*" />
+                <!-- <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="1*" /> -->
+                <DataGridTextColumn Header="Категория" Binding="{Binding CategoryString}" Width="2*" />
+                <DataGridTemplateColumn Header="Действия" Width="500">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Margin="4,0" Padding="8,2" Click="SetPrivate_Click">Сделать Private</Button>
+                                <Button Margin="4,0" Padding="8,2" Click="SetPublic_Click">Сделать Public</Button>
+                                <Button Margin="4,0" Padding="8,2" Click="ExportProfile_Click">Экспорт</Button>
+                                <Button Margin="4,0" Padding="8,2" Click="OpenInRegedit_Click">Открыть в реестре</Button>
+                                <Button Margin="4,0" Padding="8,2" Click="DeleteProfile_Click" Background="#FFD9534F" Foreground="White">
+                                    Удалить
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
